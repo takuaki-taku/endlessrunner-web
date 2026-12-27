@@ -46,6 +46,7 @@ export class Game {
     const o = new Obstacle(GameConstants.width + w, { w, h });
     o.type = this.rng() < 0.5 ? 'rock' : 'spike';
     if (this.level === 2) { o.sway = true; o.swayPhase = this.rng() * Math.PI * 2; }
+    if (this.level === 3) { o.bounce = true; o.bouncePhase = this.rng() * Math.PI * 2; }
     this.obstacles.push(o);
     return o;
   }
