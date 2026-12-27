@@ -35,3 +35,16 @@ test('player is drawn as a multi-color rabbit (not a single blue rectangle)', ()
   assert.ok(calls.some((c) => c.op === 'arc' || c.op === 'ellipse'),
             'expected curved shapes (head / ears / eyes / tail)');
 });
+
+test('ears/pose change when jumping', () => {
+  const game = new Game();
+  game.tap();
+  game.player.isJumping = false;
+  const grounded = makeCtx();
+  game.draw(grounded.ctx);
+  game.player.isJumping = true;
+  const jumping = makeCtx();
+  game.draw(jumping.ctx);
+  assert.notDeepEqual(grounded.calls, jumping.calls,
+                      'drawing should change when the rabbit jumps (ears tilt back)');
+});

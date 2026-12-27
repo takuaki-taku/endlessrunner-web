@@ -95,13 +95,14 @@ export class Game {
     const p = this.player.box;
     const cx = p.x + p.w / 2;
     const cy = p.y + p.h / 2;
-    // ears
+    // ears (tilt back when jumping)
+    const earTilt = this.player.isJumping ? 0.9 : 0;
     ctx.fillStyle = '#f8fafc';
     ctx.beginPath();
-    ctx.ellipse(cx - 8, p.y - 6, 5, 12, -0.25, 0, Math.PI * 2);
+    ctx.ellipse(cx - 8 - earTilt * 6, p.y - 6 - earTilt * 4, 5, 12, -0.25 - earTilt, 0, Math.PI * 2);
     ctx.fill();
     ctx.beginPath();
-    ctx.ellipse(cx + 8, p.y - 6, 5, 12, 0.25, 0, Math.PI * 2);
+    ctx.ellipse(cx + 8 - earTilt * 6, p.y - 6 - earTilt * 4, 5, 12, 0.25 - earTilt, 0, Math.PI * 2);
     ctx.fill();
     // body
     ctx.fillStyle = '#f8fafc';
