@@ -49,3 +49,22 @@ canvas {
   .status { font-size: 0.85rem; }
   canvas { border-radius: 8px; }
 }
+
+.levels {
+  display: flex; justify-content: center; gap: 8px;
+  margin-bottom: 8px;
+}
+.level-btn {
+  padding: 6px 12px; border: 1px solid #475569;
+  border-radius: 999px; background: #1e293b; color: #cbd5e1;
+  font: inherit; font-size: 0.85rem; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.level-btn.active {
+  background: #38bdf8; border-color: #38bdf8;
+  color: #0f172a; font-weight: 700;
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .levels { margin-bottom: 4px; }
+  .level-btn { padding: 3px 9px; font-size: 0.75rem; }
+}
