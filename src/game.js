@@ -6,6 +6,7 @@ import { ScoreManager } from './score.js';
 export class Game {
   constructor(rng = Math.random) {
     this.rng = rng;
+    this.level = 1;
     this.player = new Player();
     this.scoreManager = new ScoreManager();
     this.obstacles = [];

@@ -45,3 +45,22 @@ function updateOrientation() {
 window.addEventListener('resize', updateOrientation);
 window.addEventListener('orientationchange', updateOrientation);
 updateOrientation();
+
+const levelButtons = [...document.querySelectorAll('.level-btn')];
+function selectLevel(n) {
+  if (![1, 2, 3].includes(n)) return;
+  game.level = n;
+  for (const b of levelButtons) {
+    b.classList.toggle('active', Number(b.dataset.level) === n);
+  }
+  game.reset();
+  statusEl.textContent = `Level ${n} — クリックか Space でスタート`;
+}
+for (const b of levelButtons) {
+  b.addEventListener('click', () => selectLevel(Number(b.dataset.level)));
+}
+window.addEventListener('keydown', (e) => {
+  if (e.code === 'Digit1') selectLevel(1);
+  if (e.code === 'Digit2') selectLevel(2);
+  if (e.code === 'Digit3') selectLevel(3);
+});
