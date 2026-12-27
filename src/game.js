@@ -43,6 +43,7 @@ export class Game {
     const w = GameConstants.obstacleSizeMin.w + (GameConstants.obstacleSizeMax.w - GameConstants.obstacleSizeMin.w) * this.rng();
     const h = GameConstants.obstacleSizeMin.h + (GameConstants.obstacleSizeMax.h - GameConstants.obstacleSizeMin.h) * this.rng();
     const o = new Obstacle(GameConstants.width + w, { w, h });
+    o.type = this.rng() < 0.5 ? 'rock' : 'spike';
     this.obstacles.push(o);
     return o;
   }
@@ -139,10 +140,27 @@ export class Game {
       ctx.fillRect(b.x, b.y, b.w, b.h);
     }
 
-    ctx.fillStyle = '#ef4444';
     for (const o of this.obstacles) {
       const b = o.box;
-      ctx.fillRect(b.x, b.y, b.w, b.h);
+      const ox = b.x + b.w / 2;
+      if (o.type === 'spike') {
+        ctx.fillStyle = '#7c3aed';
+        ctx.beginPath();
+        ctx.moveTo(b.x, b.y + b.h);
+        ctx.lineTo(ox, b.y);
+        ctx.lineTo(b.x + b.w, b.y + b.h);
+        ctx.closePath();
+        ctx.fill();
+      } else {
+        ctx.fillStyle = '#78716c';
+        ctx.beginPath();
+        ctx.ellipse(ox, b.y + b.h * 0.65, b.w / 2, b.h * 0.45, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#a8a29e';
+        ctx.beginPath();
+        ctx.arc(ox - b.w * 0.15, b.y + b.h * 0.5, b.w * 0.18, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
   }
 }
