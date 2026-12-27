@@ -8,10 +8,6 @@ export class Player {
     this.h = GameConstants.playerSize.h;
     this.x = GameConstants.playerStartX;
     this.y = GameConstants.groundY - this.h;
-    this.sway = false;
-    this.swayPhase = 0;
-    this.bounce = false;
-    this.bouncePhase = 0;
     this.vy = 0;
     this.isJumping = false;
   }
@@ -45,6 +41,10 @@ export class Obstacle {
     this.h = size.h;
     this.x = x;
     this.y = GameConstants.groundY - this.h;
+    this.sway = false;
+    this.swayPhase = 0;
+    this.bounce = false;
+    this.bouncePhase = 0;
   }
 
   update(dt, speed) {
