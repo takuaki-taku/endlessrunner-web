@@ -1,5 +1,6 @@
 import { Game } from './game.js';
 import { shouldShowRotateHint } from './viewport.js';
+import { migrateLegacyBest, readBest, saveBest } from './best.js';
 
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
@@ -9,10 +10,10 @@ const speedEl = document.getElementById('speed');
 const statusEl = document.getElementById('status');
 
 const game = new Game();
-game.scoreManager.highScore = Number(localStorage.getItem('endlessrunner-best') || 0);
+game.scoreManager.highScore = migrateLegacyBest(localStorage);
 game.onGameOver = (score) => {
   statusEl.textContent = `Game Over — Score ${score}（Space / タップでリトライ）`;
-  localStorage.setItem('endlessrunner-best', String(game.scoreManager.highScore));
+  game.scoreManager.highScore = saveBest(localStorage, game.level, score);
 };
 
 function input() {
@@ -50,6 +51,7 @@ const levelButtons = [...document.querySelectorAll('.level-btn')];
 function selectLevel(n) {
   if (![1, 2, 3].includes(n)) return;
   game.level = n;
+  game.scoreManager.highScore = readBest(localStorage, n);
   for (const b of levelButtons) {
     b.classList.toggle('active', Number(b.dataset.level) === n);
   }
