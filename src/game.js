@@ -96,6 +96,13 @@ export class Game {
     const p = this.player.box;
     const cx = p.x + p.w / 2;
     const cy = p.y + p.h / 2;
+    const stretch = this.player.isJumping
+      ? Math.max(-0.2, Math.min(0.2, -this.player.vy / 3000))
+      : 0;
+    ctx.save();
+    ctx.translate(cx, p.y + p.h);
+    ctx.scale(1 - stretch, 1 + stretch);
+    ctx.translate(-cx, -(p.y + p.h));
     // ears (tilt back when jumping)
     const earTilt = this.player.isJumping ? 0.9 : 0;
     ctx.fillStyle = '#f8fafc';
@@ -133,11 +140,21 @@ export class Game {
     ctx.beginPath();
     ctx.arc(cx, p.y + 20, 2, 0, Math.PI * 2);
     ctx.fill();
+    ctx.restore();
 
-    ctx.fillStyle = '#facc15';
     for (const c of this.coins) {
       const b = c.box;
-      ctx.fillRect(b.x, b.y, b.w, b.h);
+      const ox = b.x + b.w / 2;
+      const oy = b.y + b.h / 2;
+      const spin = Math.max(0.25, Math.abs(Math.cos(this.time * 4)));
+      ctx.fillStyle = '#facc15';
+      ctx.beginPath();
+      ctx.ellipse(ox, oy, b.w / 2 * spin, b.h / 2, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#fef9c3';
+      ctx.beginPath();
+      ctx.arc(ox - b.w * 0.15 * spin, oy - b.h * 0.18, 2.5, 0, Math.PI * 2);
+      ctx.fill();
     }
 
     for (const o of this.obstacles) {
