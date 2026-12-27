@@ -13,7 +13,6 @@ test('baseline: jump, obstacle spawn and scoring work', () => {
   assert.equal(game.state, 'playing');
   assert.equal(game.player.isJumping, true, 'start tap also jumps');
   assert.equal(game.player.jump(), false, 'cannot double jump');
-
   game.obstacles = [];
   step(game, 3.2);
   assert.ok(game.obstacles.length >= 1, 'obstacle should spawn within 3.2s');
@@ -36,7 +35,6 @@ test('randomized spawn interval and size stay within bounds', () => {
     const g = new Game(() => r);
     assert.ok(g.nextObstacleSpawnTime >= GameConstants.obstacleSpawnIntervalMin - 1e-9);
     assert.ok(g.nextObstacleSpawnTime <= GameConstants.obstacleSpawnIntervalMax + 1e-9);
-
     g.tap();
     let first = null;
     for (let i = 0; i < 240; i++) {
@@ -50,4 +48,18 @@ test('randomized spawn interval and size stay within bounds', () => {
     if (r === 0) { assert.equal(first.w, GameConstants.obstacleSizeMin.w); assert.equal(first.h, GameConstants.obstacleSizeMin.h); }
     if (r === 1) { assert.equal(first.w, GameConstants.obstacleSizeMax.w); assert.equal(first.h, GameConstants.obstacleSizeMax.h); }
   }
+});
+
+test('speed ramps up over time, caps at maxSpeed, and resets', () => {
+  const g = new Game();
+  g.tap();
+  for (let i = 0; i < 90 * 60; i++) {
+    g.obstacles = [];
+    g.update(1 / 60);
+  }
+  assert.ok(g.gameSpeed > GameConstants.baseSpeed, 'speed should increase');
+  assert.equal(g.gameSpeed, GameConstants.maxSpeed, 'speed should cap at maxSpeed');
+  g.reset();
+  assert.equal(g.gameSpeed, GameConstants.baseSpeed);
+  assert.equal(g.elapsed, 0);
 });
