@@ -1,5 +1,6 @@
 import { GameConstants } from './constants.js';
 import { Player, Obstacle, boxesOverlap } from './entities.js';
+import { Coin } from './coin.js';
 import { ScoreManager } from './score.js';
 
 export class Game {
@@ -15,9 +16,11 @@ export class Game {
     this.player.reset();
     this.scoreManager.reset();
     this.obstacles = [];
+    this.coins = [];
     this.gameSpeed = GameConstants.baseSpeed;
     this.elapsed = 0;
     this.time = 0;
+    this.nextCoinSpawnTime = this.time + GameConstants.obstacleSpawnIntervalMin;
     this.nextObstacleSpawnTime = this.time + GameConstants.obstacleSpawnIntervalMin + (GameConstants.obstacleSpawnIntervalMax - GameConstants.obstacleSpawnIntervalMin) * this.rng();
     this.state = 'ready';
     this.onGameOver = null;
@@ -27,6 +30,13 @@ export class Game {
     if (this.state === 'ready') this.state = 'playing';
     if (this.state === 'over') { this.reset(); this.state = 'playing'; return; }
     this.player.jump();
+  }
+
+  spawnCoin() {
+    const y = GameConstants.groundY - GameConstants.playerSize.h - 60 + (60) * this.rng();
+    const c = new Coin(GameConstants.width, y);
+    this.coins.push(c);
+    return c;
   }
 
   spawnObstacle() {
@@ -45,8 +55,15 @@ export class Game {
     this.gameSpeed = Math.min(GameConstants.baseSpeed + this.elapsed * GameConstants.speedIncreaseRate, GameConstants.maxSpeed);
 
     this.player.update(dt);
+    for (const c of this.coins) c.update(dt, this.gameSpeed);
     for (const o of this.obstacles) o.update(dt, this.gameSpeed);
     this.obstacles = this.obstacles.filter((o) => !o.isOffScreen());
+    this.coins = this.coins.filter((c) => !c.isOffScreen());
+
+    if (this.time >= this.nextCoinSpawnTime) {
+      this.spawnCoin();
+      this.nextCoinSpawnTime = this.time + GameConstants.obstacleSpawnIntervalMin + (GameConstants.obstacleSpawnIntervalMax - GameConstants.obstacleSpawnIntervalMin) * this.rng();
+    }
 
     if (this.time >= this.nextObstacleSpawnTime) {
       this.spawnObstacle();
@@ -54,6 +71,12 @@ export class Game {
     }
 
     this.scoreManager.addDistance(this.gameSpeed * dt);
+    for (const c of this.coins) {
+      if (boxesOverlap(this.player.box, c.box)) {
+        this.scoreManager.addCoin();
+        this.coins.splice(this.coins.indexOf(c), 1);
+      }
+    }
 
     if (this.obstacles.some((o) => boxesOverlap(this.player.box, o.box))) {
       this.state = 'over';
@@ -72,6 +95,12 @@ export class Game {
     ctx.fillStyle = '#2563eb';
     const p = this.player.box;
     ctx.fillRect(p.x, p.y, p.w, p.h);
+
+    ctx.fillStyle = '#facc15';
+    for (const c of this.coins) {
+      const b = c.box;
+      ctx.fillRect(b.x, b.y, b.w, b.h);
+    }
 
     ctx.fillStyle = '#ef4444';
     for (const o of this.obstacles) {
