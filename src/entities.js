@@ -8,6 +8,8 @@ export class Player {
     this.h = GameConstants.playerSize.h;
     this.x = GameConstants.playerStartX;
     this.y = GameConstants.groundY - this.h;
+    this.sway = false;
+    this.swayPhase = 0;
     this.vy = 0;
     this.isJumping = false;
   }
@@ -45,6 +47,10 @@ export class Obstacle {
 
   update(dt, speed) {
     this.x -= speed * dt;
+    if (this.sway) {
+      this.swayPhase += dt * 3;
+      this.x += Math.cos(this.swayPhase) * 60 * dt;
+    }
   }
 
   isOffScreen() {
