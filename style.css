@@ -23,3 +23,23 @@ canvas {
 }
 .hint { color: #94a3b8; font-size: 0.85rem; }
 .status { min-height: 1.4em; color: #facc15; font-weight: 600; }
+
+.rotate-hint[hidden] { display: none; }
+.rotate-hint {
+  position: fixed; inset: 0; z-index: 10;
+  display: grid; place-items: center;
+  background: #0f172a; color: #e2e8f0;
+  text-align: center; padding: 24px;
+}
+.rotate-icon { font-size: 3rem; margin-bottom: 12px; }
+.rotate-hint p { color: #94a3b8; font-size: 0.9rem; }
+
+@media (orientation: landscape) and (max-height: 520px) {
+  main { width: min(100vw, calc((100vh - 76px) * 2)); }
+  h1 { font-size: 1rem; margin-bottom: 4px; }
+  h1 small { display: none; }
+  .hud { margin-bottom: 4px; font-size: 0.85rem; }
+  .hint { display: none; }
+  .status { font-size: 0.85rem; }
+  canvas { border-radius: 8px; }
+}
