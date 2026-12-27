@@ -68,3 +68,26 @@ canvas {
   .levels { margin-bottom: 4px; }
   .level-btn { padding: 3px 9px; font-size: 0.75rem; }
 }
+
+.stage { position: relative; }
+.start-screen {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  background: rgba(15, 23, 42, 0.72);
+  color: #f8fafc; pointer-events: none;
+  border-radius: 12px;
+}
+.start-screen[hidden] { display: none; }
+.start-card { text-align: center; padding: 12px 20px; }
+.start-title { display: block; font-size: 1.5rem; margin-bottom: 10px; }
+.best-list { display: flex; justify-content: center; gap: 10px; margin-bottom: 10px; font-size: 0.9rem; }
+.best-list [data-best-level] {
+  padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.12);
+}
+.best-list .current { background: #38bdf8; color: #0f172a; font-weight: 700; }
+.start-message { color: #facc15; font-weight: 600; margin: 0; }
+@media (orientation: landscape) and (max-height: 520px) {
+  .start-title { font-size: 1.1rem; margin-bottom: 6px; }
+  .best-list { gap: 6px; font-size: 0.75rem; margin-bottom: 6px; }
+  .best-list [data-best-level] { padding: 2px 8px; }
+}

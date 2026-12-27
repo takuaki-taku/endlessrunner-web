@@ -8,6 +8,9 @@ const scoreEl = document.getElementById('score');
 const bestEl = document.getElementById('best');
 const speedEl = document.getElementById('speed');
 const statusEl = document.getElementById('status');
+const startScreen = document.getElementById('start-screen');
+const startMessage = document.getElementById('start-message');
+const bestEls = [...document.querySelectorAll('[data-best-level]')];
 
 const game = new Game();
 game.scoreManager.highScore = migrateLegacyBest(localStorage);
@@ -32,6 +35,15 @@ function frame(t) {
   if (last) game.update((t - last) / 1000);
   last = t;
   game.draw(ctx);
+  startScreen.hidden = game.state === 'playing';
+  for (const el of bestEls) {
+    const lv = Number(el.dataset.bestLevel);
+    el.querySelector('b').textContent = String(readBest(localStorage, lv));
+    el.classList.toggle('current', lv === game.level);
+  }
+  startMessage.textContent = game.state === 'over'
+    ? `Game Over — Score ${game.scoreManager.currentScore}（タップ / Space でリトライ）`
+    : `Level ${game.level} — タップ / Space でスタート`;
   scoreEl.textContent = String(game.scoreManager.currentScore);
   bestEl.textContent = String(game.scoreManager.highScore);
   speedEl.textContent = String(Math.round(game.gameSpeed));
