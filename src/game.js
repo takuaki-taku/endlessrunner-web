@@ -92,9 +92,45 @@ export class Game {
     ctx.fillStyle = '#4ade80';
     ctx.fillRect(0, groundY, width, height - groundY);
 
-    ctx.fillStyle = '#2563eb';
     const p = this.player.box;
-    ctx.fillRect(p.x, p.y, p.w, p.h);
+    const cx = p.x + p.w / 2;
+    const cy = p.y + p.h / 2;
+    // ears
+    ctx.fillStyle = '#f8fafc';
+    ctx.beginPath();
+    ctx.ellipse(cx - 8, p.y - 6, 5, 12, -0.25, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(cx + 8, p.y - 6, 5, 12, 0.25, 0, Math.PI * 2);
+    ctx.fill();
+    // body
+    ctx.fillStyle = '#f8fafc';
+    ctx.beginPath();
+    ctx.ellipse(cx, cy + 4, p.w / 2, p.h / 2, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // head
+    ctx.fillStyle = '#f8fafc';
+    ctx.beginPath();
+    ctx.ellipse(cx, p.y + 14, p.w / 3, p.h / 4, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // tail
+    ctx.fillStyle = '#f8fafc';
+    ctx.beginPath();
+    ctx.arc(p.x + 4, cy + 6, 6, 0, Math.PI * 2);
+    ctx.fill();
+    // eyes
+    ctx.fillStyle = '#1e293b';
+    ctx.beginPath();
+    ctx.arc(cx - 6, p.y + 12, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(cx + 6, p.y + 12, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+    // nose
+    ctx.fillStyle = '#f472b6';
+    ctx.beginPath();
+    ctx.arc(cx, p.y + 20, 2, 0, Math.PI * 2);
+    ctx.fill();
 
     ctx.fillStyle = '#facc15';
     for (const c of this.coins) {
