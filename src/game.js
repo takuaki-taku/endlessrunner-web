@@ -42,6 +42,7 @@ export class Game {
     const dt = Math.min(Math.max(rawDt, 0), GameConstants.maxDeltaTime);
     this.time += dt;
     this.elapsed += dt;
+    this.gameSpeed = Math.min(GameConstants.baseSpeed + this.elapsed * GameConstants.speedIncreaseRate, GameConstants.maxSpeed);
 
     this.player.update(dt);
     for (const o of this.obstacles) o.update(dt, this.gameSpeed);
