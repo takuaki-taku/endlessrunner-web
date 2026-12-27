@@ -1,0 +1,25 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+main { width: min(800px, 96vw); text-align: center; }
+h1 { margin: 0 0 8px; font-size: 1.5rem; }
+h1 small { color: #94a3b8; font-weight: 400; font-size: 0.8rem; }
+.hud {
+  display: flex; justify-content: space-around;
+  margin-bottom: 8px; font-variant-numeric: tabular-nums;
+}
+.hud strong { color: #38bdf8; }
+canvas {
+  width: 100%; height: auto;
+  display: block; border-radius: 12px;
+  background: #bae6fd; touch-action: manipulation;
+}
+.hint { color: #94a3b8; font-size: 0.85rem; }
+.status { min-height: 1.4em; color: #facc15; font-weight: 600; }
