@@ -1,4 +1,5 @@
 import { Game } from './game.js';
+import { shouldShowRotateHint } from './viewport.js';
 
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
@@ -35,3 +36,11 @@ function frame(t) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+
+const rotateHint = document.getElementById('rotate-hint');
+function updateOrientation() {
+  rotateHint.hidden = !shouldShowRotateHint(window.innerWidth, window.innerHeight);
+}
+window.addEventListener('resize', updateOrientation);
+window.addEventListener('orientationchange', updateOrientation);
+updateOrientation();
