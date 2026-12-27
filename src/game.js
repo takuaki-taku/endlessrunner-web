@@ -17,8 +17,8 @@ export class Game {
     this.obstacles = [];
     this.gameSpeed = GameConstants.baseSpeed;
     this.elapsed = 0;
-    this.lastObstacleSpawnTime = 0;
     this.time = 0;
+    this.nextObstacleSpawnTime = this.time + GameConstants.obstacleSpawnIntervalMin + (GameConstants.obstacleSpawnIntervalMax - GameConstants.obstacleSpawnIntervalMin) * this.rng();
     this.state = 'ready';
     this.onGameOver = null;
   }
@@ -30,7 +30,9 @@ export class Game {
   }
 
   spawnObstacle() {
-    const o = new Obstacle(GameConstants.width + GameConstants.obstacleSize.w);
+    const w = GameConstants.obstacleSizeMin.w + (GameConstants.obstacleSizeMax.w - GameConstants.obstacleSizeMin.w) * this.rng();
+    const h = GameConstants.obstacleSizeMin.h + (GameConstants.obstacleSizeMax.h - GameConstants.obstacleSizeMin.h) * this.rng();
+    const o = new Obstacle(GameConstants.width + w, { w, h });
     this.obstacles.push(o);
     return o;
   }
@@ -45,9 +47,9 @@ export class Game {
     for (const o of this.obstacles) o.update(dt, this.gameSpeed);
     this.obstacles = this.obstacles.filter((o) => !o.isOffScreen());
 
-    if (this.time - this.lastObstacleSpawnTime > GameConstants.obstacleSpawnInterval) {
+    if (this.time >= this.nextObstacleSpawnTime) {
       this.spawnObstacle();
-      this.lastObstacleSpawnTime = this.time;
+      this.nextObstacleSpawnTime = this.time + GameConstants.obstacleSpawnIntervalMin + (GameConstants.obstacleSpawnIntervalMax - GameConstants.obstacleSpawnIntervalMin) * this.rng();
     }
 
     this.scoreManager.addDistance(this.gameSpeed * dt);
