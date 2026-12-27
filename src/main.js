@@ -20,6 +20,7 @@ function input() {
   if (game.state === 'playing') statusEl.textContent = '';
 }
 canvas.addEventListener('pointerdown', input);
+canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 window.addEventListener('keydown', (e) => {
   if (e.code === 'Space') { e.preventDefault(); input(); }
   if (e.code === 'KeyR') { game.reset(); statusEl.textContent = 'クリックか Space でスタート'; }
