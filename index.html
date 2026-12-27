@@ -19,7 +19,20 @@
       <button type="button" class="level-btn" data-level="2">Lv.2 横ゆれ</button>
       <button type="button" class="level-btn" data-level="3">Lv.3 縦バウンド</button>
     </div>
-    <canvas id="game" width="800" height="400"></canvas>
+    <div class="stage">
+      <canvas id="game" width="800" height="400"></canvas>
+      <div id="start-screen" class="start-screen">
+        <div class="start-card">
+          <strong class="start-title">Endless Runner</strong>
+          <div class="best-list">
+            <span data-best-level="1">Lv.1 Best <b>0</b></span>
+            <span data-best-level="2">Lv.2 Best <b>0</b></span>
+            <span data-best-level="3">Lv.3 Best <b>0</b></span>
+          </div>
+          <p id="start-message" class="start-message">タップ / Space でスタート</p>
+        </div>
+      </div>
+    </div>
     <p class="hint">タップ / クリック / Space でジャンプ、R でリスタート</p>
     <p id="status" class="status">クリックか Space でスタート</p>
   </main>
