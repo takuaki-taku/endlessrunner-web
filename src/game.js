@@ -1,6 +1,7 @@
 import { GameConstants } from './constants.js';
 import { Player, Obstacle, boxesOverlap } from './entities.js';
 import { Coin } from './coin.js';
+import { drawBackground } from './background.js';
 import { ScoreManager } from './score.js';
 
 export class Game {
@@ -93,6 +94,7 @@ export class Game {
     const { width, height, groundY } = GameConstants;
     ctx.fillStyle = '#bae6fd';
     ctx.fillRect(0, 0, width, height);
+    drawBackground(ctx, this.time, this.level);
     ctx.fillStyle = '#4ade80';
     ctx.fillRect(0, groundY, width, height - groundY);
 
