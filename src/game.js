@@ -28,6 +28,14 @@ export class Game {
     this.onGameOver = null;
   }
 
+  moveLeft(dt) {
+    if (this.state === 'playing') this.player.moveLeft(dt);
+  }
+
+  moveRight(dt) {
+    if (this.state === 'playing') this.player.moveRight(dt);
+  }
+
   tap() {
     if (this.state === 'ready') this.state = 'playing';
     if (this.state === 'over') { this.reset(); this.state = 'playing'; return; }

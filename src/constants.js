@@ -11,6 +11,9 @@ export const GameConstants = Object.freeze({
 
   playerSize: { w: 40, h: 50 },
   playerStartX: 120,
+  playerMinX: 40,
+  playerMaxX: 360,
+  playerMoveSpeed: 240,
 
   obstacleSpawnInterval: 2.0,
   obstacleSpawnIntervalMin: 1.5,

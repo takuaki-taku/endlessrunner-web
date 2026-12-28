@@ -91,3 +91,19 @@ canvas {
   .best-list { gap: 6px; font-size: 0.75rem; margin-bottom: 6px; }
   .best-list [data-best-level] { padding: 2px 8px; }
 }
+
+.move-btn {
+  position: fixed; bottom: 12px; z-index: 5;
+  width: 56px; height: 56px; border-radius: 50%;
+  border: 1px solid #475569; background: rgba(30, 41, 59, 0.85);
+  color: #f8fafc; font-size: 1.4rem; cursor: pointer;
+  touch-action: none; -webkit-tap-highlight-color: transparent;
+}
+#move-left { left: 12px; }
+#move-right { right: 12px; }
+.move-btn:active { background: #38bdf8; color: #0f172a; }
+@media (orientation: landscape) and (max-height: 520px) {
+  .move-btn { width: 44px; height: 44px; bottom: 6px; font-size: 1.1rem; }
+  #move-left { left: 6px; }
+  #move-right { right: 6px; }
+}
