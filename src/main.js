@@ -8,6 +8,27 @@ const scoreEl = document.getElementById('score');
 const bestEl = document.getElementById('best');
 const speedEl = document.getElementById('speed');
 const statusEl = document.getElementById('status');
+const moveLeftBtn = document.getElementById('move-left');
+const moveRightBtn = document.getElementById('move-right');
+let leftHeld = false;
+let rightHeld = false;
+function bindHold(btn, set) {
+  if (!btn) return;
+  btn.addEventListener('pointerdown', (e) => { e.preventDefault(); set(true); });
+  for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) {
+    btn.addEventListener(ev, () => set(false));
+  }
+}
+bindHold(moveLeftBtn, (v) => { leftHeld = v; });
+bindHold(moveRightBtn, (v) => { rightHeld = v; });
+window.addEventListener('keydown', (e) => {
+  if (e.code === 'ArrowLeft' || e.code === 'KeyA') leftHeld = true;
+  if (e.code === 'ArrowRight' || e.code === 'KeyD') rightHeld = true;
+});
+window.addEventListener('keyup', (e) => {
+  if (e.code === 'ArrowLeft' || e.code === 'KeyA') leftHeld = false;
+  if (e.code === 'ArrowRight' || e.code === 'KeyD') rightHeld = false;
+});
 const startScreen = document.getElementById('start-screen');
 const startMessage = document.getElementById('start-message');
 const bestEls = [...document.querySelectorAll('[data-best-level]')];
@@ -32,7 +53,10 @@ window.addEventListener('keydown', (e) => {
 
 let last = 0;
 function frame(t) {
-  if (last) game.update((t - last) / 1000);
+  const dt = last ? Math.min((t - last) / 1000, 0.05) : 0;
+  if (leftHeld) game.moveLeft(dt);
+  if (rightHeld) game.moveRight(dt);
+  if (last) game.update(dt);
   last = t;
   game.draw(ctx);
   startScreen.hidden = game.state === 'playing';

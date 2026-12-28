@@ -19,6 +19,14 @@ export class Player {
     return true;
   }
 
+  moveLeft(dt) {
+    this.x = Math.max(GameConstants.playerMinX, this.x - GameConstants.playerMoveSpeed * dt);
+  }
+
+  moveRight(dt) {
+    this.x = Math.min(GameConstants.playerMaxX, this.x + GameConstants.playerMoveSpeed * dt);
+  }
+
   update(dt) {
     this.vy += GameConstants.gravity * dt;
     this.y += this.vy * dt;
