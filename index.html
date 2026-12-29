@@ -19,10 +19,16 @@
       <span>Best <strong id="best">0</strong></span>
       <span>Speed <strong id="speed">300</strong></span>
     </div>
+    <div class="pickers">
     <div class="levels" role="group" aria-label="レベル選択">
       <button type="button" class="level-btn active" data-level="1">Lv.1 のんびり</button>
       <button type="button" class="level-btn" data-level="2">Lv.2 横ゆれ</button>
       <button type="button" class="level-btn" data-level="3">Lv.3 縦バウンド</button>
+    </div>
+    <div class="levels" role="group" aria-label="キャラクター選択">
+      <button type="button" class="level-btn char-btn" data-character="rabbit" aria-pressed="true">🐰 うさぎ</button>
+      <button type="button" class="level-btn char-btn" data-character="daruma" aria-pressed="false">🍓 いちごだるま</button>
+    </div>
     </div>
     <div class="stage">
       <canvas id="game" width="800" height="400"></canvas>

@@ -1,4 +1,5 @@
 import { Game } from './game.js';
+import { readCharacter, saveCharacter } from './characters.js';
 import { shouldShowRotateHint } from './viewport.js';
 import { migrateLegacyBest, readBest, saveBest } from './best.js';
 
@@ -108,7 +109,7 @@ window.addEventListener('resize', updateOrientation);
 window.addEventListener('orientationchange', updateOrientation);
 updateOrientation();
 
-const levelButtons = [...document.querySelectorAll('.level-btn')];
+const levelButtons = [...document.querySelectorAll('.level-btn[data-level]')];
 function selectLevel(n) {
   if (![1, 2, 3].includes(n)) return;
   game.level = n;
@@ -127,3 +128,17 @@ window.addEventListener('keydown', (e) => {
   if (e.code === 'Digit2') selectLevel(2);
   if (e.code === 'Digit3') selectLevel(3);
 });
+
+const charButtons = [...document.querySelectorAll('.char-btn')];
+function showCharacter(name) {
+  game.character = name;
+  for (const b of charButtons) {
+    const on = b.dataset.character === name;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', String(on));
+  }
+}
+for (const b of charButtons) {
+  b.addEventListener('click', () => showCharacter(saveCharacter(localStorage, b.dataset.character)));
+}
+showCharacter(readCharacter(localStorage));
