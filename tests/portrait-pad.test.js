@@ -13,13 +13,14 @@ test('portrait phones play without a blocking rotate overlay', () => {
   assert.match(html, /id=["']rotate-hint["'][^>]*hidden/);
 });
 
-test('large ◀ / JUMP / ▶ buttons sit outside .stage below the canvas', () => {
+test('left ◀ ▶ pair and right JUMP button sit outside .stage below the canvas', () => {
   const stage = html.slice(html.indexOf('<div class="stage">'), html.indexOf('</div>\n    <div class="move-controls"'));
   assert.doesNotMatch(stage, /move-controls/);
-  assert.match(html, /<\/div>\s*<div class="move-controls"[\s\S]*id=["']jump-btn["']/);
-  assert.match(css, /\.move-controls\s*\{[^}]*display:\s*flex/s);
+  assert.match(html, /<div class="move-pair">\s*<button[^>]*id=["']move-left["'][\s\S]*id=["']move-right["'][^>]*>[^<]*<\/button>\s*<\/div>\s*<button[^>]*id=["']jump-btn["']/);
+  assert.match(css, /\.move-controls\s*\{[^}]*justify-content:\s*space-between/s);
+  assert.match(css, /\.move-pair\s*\{[^}]*display:\s*flex/s);
   assert.match(css, /\.move-btn\s*\{[^}]*width:\s*72px;\s*height:\s*72px/s);
-  assert.match(css, /\.jump-btn\s*\{[^}]*flex:/s);
+  assert.match(css, /\.jump-btn\s*\{[^}]*width:\s*116px/s);
   assert.doesNotMatch(css, /\.move-btn\s*\{[^}]*position:\s*fixed/s);
 });
 
