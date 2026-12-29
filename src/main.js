@@ -14,9 +14,11 @@ let leftHeld = false;
 let rightHeld = false;
 function bindHold(btn, set) {
   if (!btn) return;
-  btn.addEventListener('pointerdown', (e) => { e.preventDefault(); set(true); });
-  for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) {
-    btn.addEventListener(ev, () => set(false));
+  const down = (e) => { e.preventDefault(); e.stopPropagation(); set(true); };
+  btn.addEventListener('pointerdown', down);
+  btn.addEventListener('touchstart', down, { passive: false });
+  for (const ev of ['pointerup', 'pointercancel', 'touchend', 'touchcancel', 'blur']) {
+    window.addEventListener(ev, () => set(false));
   }
 }
 bindHold(moveLeftBtn, (v) => { leftHeld = v; });

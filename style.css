@@ -92,18 +92,20 @@ canvas {
   .best-list [data-best-level] { padding: 2px 8px; }
 }
 
+.move-controls {
+  position: absolute; left: 6px; right: 6px; bottom: 6px;
+  display: flex; justify-content: space-between;
+  pointer-events: none; z-index: 6;
+}
 .move-btn {
-  position: fixed; bottom: 12px; z-index: 5;
-  width: 56px; height: 56px; border-radius: 50%;
-  border: 1px solid #475569; background: rgba(30, 41, 59, 0.85);
+  pointer-events: auto;
+  width: 52px; height: 52px; border-radius: 50%;
+  border: 1px solid #475569; background: rgba(30, 41, 59, 0.72);
   color: #f8fafc; font-size: 1.4rem; cursor: pointer;
   touch-action: none; -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
 }
-#move-left { left: 12px; }
-#move-right { right: 12px; }
 .move-btn:active { background: #38bdf8; color: #0f172a; }
 @media (orientation: landscape) and (max-height: 520px) {
-  .move-btn { width: 44px; height: 44px; bottom: 6px; font-size: 1.1rem; }
-  #move-left { left: 6px; }
-  #move-right { right: 6px; }
+  .move-btn { width: 44px; height: 44px; font-size: 1.1rem; }
 }
