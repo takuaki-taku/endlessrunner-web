@@ -51,6 +51,9 @@ canvas {
   canvas { border-radius: 8px; }
 }
 
+.pickers {
+  display: flex; flex-wrap: wrap; justify-content: center; column-gap: 20px;
+}
 .levels {
   display: flex; justify-content: center; gap: 8px;
   margin-bottom: 8px;
