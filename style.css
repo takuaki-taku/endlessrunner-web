@@ -12,6 +12,7 @@ body {
   place-items: center;
   background: #0f172a;
   color: #e2e8f0;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
   font-family: system-ui, -apple-system, sans-serif;
 }
 main { width: min(800px, 96vw); text-align: center; }
@@ -41,7 +42,7 @@ canvas {
 .rotate-hint p { color: #94a3b8; font-size: 0.9rem; }
 
 @media (orientation: landscape) and (max-height: 520px) {
-  main { width: min(100vw, calc((100vh - 104px) * 2)); }
+  main { width: min(100vw, calc((100vh - 104px) * 2)); width: min(100vw, calc((100dvh - 88px) * 2)); }
   h1 { font-size: 1rem; margin-bottom: 4px; }
   h1 small { display: none; }
   .hud { margin-bottom: 4px; font-size: 0.85rem; }
@@ -93,19 +94,38 @@ canvas {
 }
 
 .move-controls {
-  position: absolute; left: 6px; right: 6px; bottom: 6px;
-  display: flex; justify-content: space-between;
-  pointer-events: none; z-index: 6;
+  display: flex; justify-content: center; align-items: stretch; gap: 12px;
+  margin-top: 10px;
 }
 .move-btn {
   pointer-events: auto;
-  width: 52px; height: 52px; border-radius: 50%;
-  border: 1px solid #475569; background: rgba(30, 41, 59, 0.72);
-  color: #f8fafc; font-size: 1.4rem; cursor: pointer;
+  width: 72px; height: 72px; border-radius: 16px;
+  border: 1px solid #475569; background: rgba(30, 41, 59, 0.9);
+  color: #f8fafc; font-size: 1.5rem; font-weight: 700; cursor: pointer;
   touch-action: none; -webkit-tap-highlight-color: transparent;
   -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
 }
+.jump-btn {
+  flex: 0 1 150px; width: auto; background: #38bdf8;
+  border-color: #38bdf8; color: #0f172a; font-size: 1.1rem; letter-spacing: 0.05em;
+}
 .move-btn:active { background: #38bdf8; color: #0f172a; }
+.pwa-hint { color: #94a3b8; font-size: 0.75rem; margin: 6px 0 0; }
+.pwa-hint[hidden] { display: none; }
 @media (orientation: landscape) and (max-height: 520px) {
-  .move-btn { width: 44px; height: 44px; font-size: 1.1rem; }
+  .move-controls { margin-top: 4px; gap: 8px; }
+  .move-btn { width: 56px; height: 48px; border-radius: 12px; font-size: 1.2rem; }
+  .jump-btn { flex-basis: 120px; font-size: 0.95rem; }
+  .pwa-hint { margin: 2px 0 0; font-size: 0.7rem; }
+}
+
+.fullscreen-btn {
+  position: fixed;
+  top: calc(8px + env(safe-area-inset-top, 0px));
+  right: calc(8px + env(safe-area-inset-right, 0px));
+  z-index: 5;
+  border: 1px solid #475569; border-radius: 999px;
+  background: #1e293b; color: #f8fafc; font-size: 1rem;
+  padding: 4px 10px; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }

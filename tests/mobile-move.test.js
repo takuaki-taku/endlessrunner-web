@@ -8,10 +8,9 @@ const html = readFileSync(new URL('index.html', root), 'utf8');
 const css = readFileSync(new URL('style.css', root), 'utf8');
 const main = readFileSync(new URL('src/main.js', root), 'utf8');
 
-test('move buttons sit inside .stage so browser toolbars cannot cover them', () => {
-  assert.match(html, /<div class="stage">[\s\S]*<div class="move-controls">[\s\S]*<\/div>\s*<\/div>/);
-  assert.match(css, /\.move-controls\s*\{[^}]*position:\s*absolute[^}]*z-index:\s*6/s);
-  assert.match(css, /\.move-btn\s*\{[^}]*pointer-events:\s*auto[^}]*touch-action:\s*none/s);
+test('move buttons sit outside .stage so they stay large and clear of the canvas', () => {
+  assert.match(html, /<\/div>\s*<div class="move-controls"[^>]*>[\s\S]*<\/div>\s*<p id="pwa-hint"/);
+  assert.match(css, /\.move-controls\s*\{[^}]*display:\s*flex[^}]*\}/s);
   assert.doesNotMatch(css, /\.move-btn\s*\{[^}]*position:\s*fixed/s);
 });
 
@@ -23,7 +22,7 @@ test('touch holds are released on window-level events and never cut off by point
   assert.doesNotMatch(main, /pointerleave/);
 });
 
-test('landscape media query only resizes buttons and dodge range is untouched', () => {
-  assert.match(css, /@media \(orientation: landscape\) and \(max-height: 520px\)\s*\{\s*\.move-btn \{ width: 44px; height: 44px;/);
+test('landscape media query only shrinks the pad and dodge range is untouched', () => {
+  assert.match(css, /@media \(orientation: landscape\) and \(max-height: 520px\)\s*\{\s*\.move-controls/);
   assert.ok(C.playerMaxX > C.playerMinX + 200, 'still enough horizontal room to dodge');
 });

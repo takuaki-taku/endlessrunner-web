@@ -1,3 +1,4 @@
-export function shouldShowRotateHint(width, height) {
-  return height > width && width <= 700;
+// Portrait play is supported with an external touch control pad.
+export function shouldShowRotateHint(_width, _height) {
+  return false;
 }

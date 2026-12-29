@@ -23,6 +23,12 @@ function bindHold(btn, set) {
 }
 bindHold(moveLeftBtn, (v) => { leftHeld = v; });
 bindHold(moveRightBtn, (v) => { rightHeld = v; });
+const jumpBtn = document.getElementById('jump-btn');
+if (jumpBtn) {
+  const jump = (e) => { e.preventDefault(); e.stopPropagation(); input(); };
+  if (window.PointerEvent) jumpBtn.addEventListener('pointerdown', jump);
+  else jumpBtn.addEventListener('touchstart', jump, { passive: false });
+}
 window.addEventListener('keydown', (e) => {
   if (e.code === 'ArrowLeft' || e.code === 'KeyA') leftHeld = true;
   if (e.code === 'ArrowRight' || e.code === 'KeyD') rightHeld = true;
@@ -76,6 +82,23 @@ function frame(t) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+
+const fullscreenBtn = document.getElementById('fullscreen');
+if (fullscreenBtn) {
+  fullscreenBtn.addEventListener('click', () => {
+    if (document.fullscreenElement) {
+      document.exitFullscreen();
+    } else if (document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen();
+    } else {
+      statusEl.textContent = 'iPhone は「共有 → ホーム画面に追加」で全画面になります';
+    }
+  });
+}
+const pwaHint = document.getElementById('pwa-hint');
+if (pwaHint && (window.navigator.standalone || window.matchMedia('(display-mode: standalone)').matches)) {
+  pwaHint.hidden = true;
+}
 
 const rotateHint = document.getElementById('rotate-hint');
 function updateOrientation() {

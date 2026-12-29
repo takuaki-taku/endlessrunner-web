@@ -8,10 +8,10 @@ const html = readFileSync(new URL('index.html', root), 'utf8');
 const css = readFileSync(new URL('style.css', root), 'utf8');
 const main = readFileSync(new URL('src/main.js', root), 'utf8');
 
-test('rotate hint appears only on narrow portrait screens', () => {
-  assert.equal(shouldShowRotateHint(390, 844), true, 'iPhone portrait');
-  assert.equal(shouldShowRotateHint(700, 900), true, 'narrow tablet portrait');
-  assert.equal(shouldShowRotateHint(701, 900), false, 'wide viewport is not a phone');
+test('portrait screens are playable with the external touch pad (no blocking rotate hint)', () => {
+  assert.equal(shouldShowRotateHint(390, 844), false, 'iPhone portrait');
+  assert.equal(shouldShowRotateHint(700, 900), false, 'narrow tablet portrait');
+  assert.equal(shouldShowRotateHint(701, 900), false, 'wide viewport');
   assert.equal(shouldShowRotateHint(844, 390), false, 'landscape phone');
   assert.equal(shouldShowRotateHint(1280, 800), false, 'desktop');
 });

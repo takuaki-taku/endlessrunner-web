@@ -2,12 +2,17 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#0f172a">
   <title>Endless Runner — Web Edition</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
   <main>
+    <button type="button" id="fullscreen" class="fullscreen-btn" aria-label="全画面">⛶</button>
     <h1>Endless Runner <small>Web Edition</small></h1>
     <div class="hud">
       <span>Score <strong id="score">0</strong></span>
@@ -32,12 +37,14 @@
           <p id="start-message" class="start-message">タップ / Space でスタート</p>
         </div>
       </div>
-      <div class="move-controls">
-        <button type="button" id="move-left" class="move-btn" aria-label="左へ移動">◀</button>
-        <button type="button" id="move-right" class="move-btn" aria-label="右へ移動">▶</button>
-      </div>
     </div>
-    <p class="hint">タップ / クリック / Space でジャンプ、← → で左右、R でリスタート</p>
+    <div class="move-controls" role="group" aria-label="タッチ操作">
+      <button type="button" id="move-left" class="move-btn" aria-label="左へ移動">◀</button>
+      <button type="button" id="jump-btn" class="move-btn jump-btn" aria-label="ジャンプ">JUMP</button>
+      <button type="button" id="move-right" class="move-btn" aria-label="右へ移動">▶</button>
+    </div>
+    <p id="pwa-hint" class="pwa-hint">📱 iPhone は「共有 → ホーム画面に追加」で全画面になります</p>
+    <p class="hint">タップ / クリック / Space / JUMP でジャンプ、← → で左右、R でリスタート</p>
     <p id="status" class="status">クリックか Space でスタート</p>
   </main>
   <div id="rotate-hint" class="rotate-hint" hidden>
